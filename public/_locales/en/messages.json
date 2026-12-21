@@ -1,0 +1,5 @@
+{
+  "appName": { "message": "OwlPost" },
+  "appDescription": { "message": "Continue chats across Doubao, Gemini, ChatGPT and DeepSeek. Use linked conversations and bookmarks to jump back to any answer." },
+  "openPanel": { "message": "Open OwlPost" }
+}

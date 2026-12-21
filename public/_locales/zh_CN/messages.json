@@ -1,0 +1,5 @@
+{
+  "appName": { "message": "阿咕邮局 · OwlPost" },
+  "appDescription": { "message": "让阿咕帮你在豆包、Gemini、ChatGPT 和 DeepSeek 之间传递问答、串起对话。从侧栏的接力记录和书签回到原回答。" },
+  "openPanel": { "message": "打开阿咕邮局 · OwlPost" }
+}

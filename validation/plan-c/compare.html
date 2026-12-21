@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'">
+<title>方案 C · 复制校验</title>
+<style>body{max-width:44rem;margin:8vh auto;font:18px/1.7 system-ui;padding:1rem}textarea{width:100%;padding:1rem;box-sizing:border-box}output{display:block;color:#136455}</style>
+<h1>原页复制校验</h1>
+<p>仅粘贴合成样本。只比对纯文本，不显示或保存剪贴板原文。刷新清空结果。</p>
+<textarea autofocus aria-label="粘贴测试样本" spellcheck="false"></textarea>
+<output aria-live="polite">等待粘贴</output>
+<script src="../relay-probe/checks.js"></script>
+<script src="compare.js"></script>
+</html>

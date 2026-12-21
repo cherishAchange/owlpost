@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Relay B · 临时响应验证",
+  "version": "0.1.0",
+  "content_scripts": [{
+    "matches": ["https://gemini.google.com/*", "https://www.doubao.com/*"],
+    "js": ["checks.js", "probe.js"],
+    "world": "MAIN",
+    "run_at": "document_start"
+  }]
+}

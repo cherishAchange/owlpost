@@ -1,0 +1,34 @@
+{
+  "name": "owlpost",
+  "version": "0.5.0",
+  "private": true,
+  "description": "阿咕邮局 · OwlPost，跨模型检视回答、接着聊，通过接力记录和书签回到原回答。",
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "test:chatgpt": "npm run build && node tests/browser.mjs --chatgpt",
+    "zip": "wxt zip",
+    "compile": "tsc --noEmit",
+    "postinstall": "wxt prepare",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "test:validation": "node validation/verify.mjs && node validation/plan-c/verify.mjs && node validation/plan-c/probe-test.mjs && node validation/plan-c/history-test.mjs && node validation/plan-c/loop-test.mjs",
+    "test:build": "npm run build && node --experimental-strip-types tests/build.mjs",
+    "test:deepseek": "npm run build && node tests/browser.mjs --deepseek",
+    "test:browser": "npm run build && node tests/browser.mjs && node tests/browser.mjs --chatgpt && node tests/browser.mjs --deepseek && node tests/browser.mjs --reload"
+  },
+  "dependencies": {
+    "lucide-react": "^1.89.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@wxt-dev/module-react": "^1.1.5",
+    "linkedom": "^0.18.15",
+    "playwright-core": "^1.62.0",
+    "typescript": "^5.9.3",
+    "wxt": "^0.21.3"
+  }
+}
