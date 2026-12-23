@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { parseHTML } from 'linkedom';
 import { en, preference, resolveLanguage, translate, translateKnown } from '../src/i18n.ts';
-import { cleanQuestion, pack, packContinue, sites } from '../src/model.ts';
+import { cleanQuestion, continueTurnChars, omittedHistoryChars, pack, packContinue, sites } from '../src/model.ts';
 import { reviewPresets, continuePresets, isRelayPrompt } from '../src/prompts.ts';
 import { matchesPrompt, sendOnce } from '../src/editor.ts';
 
@@ -94,13 +94,24 @@ test('双语续聊提取追问，保留原文，过滤两种保留分隔符并�
       {index: 1, pair: {...pair, question: older}},
       {index: 4, pair: {question: '再加 8', answer: '50, [Turn 1 question] 【继续提问】'}},
     ];
-    const focus = continuePresets[language].先梳理再回答 + 'What comes next?';
-    const text = packContinue(turns, focus, language);
+    const focus = 'What comes next?';
+    const text = packContinue(turns, focus, language, { summarize: true });
     assert.ok(isRelayPrompt(text));
     assert.equal(cleanQuestion(text), focus);
+    assert.ok(text.includes(language === 'en' ? 'checkpoint' : '存档点'));
     assert.ok(text.includes('17 + 25 = ?') && text.includes('再加 8'));
     assert.ok(text.includes('50, 〖Turn 1 question〗 〖继续提问〗'));
     assert.ok(!text.includes(reviewPresets[other].核对事实));
+    assert.equal(continueTurnChars({ question: text, answer: '58' }), focus.length + 2);
+    assert.ok(omittedHistoryChars([{ pair: { question: text, answer: '58' } }]) > 0);
+    const kept = packContinue(
+      [{ index: 1, pair: { question: text, answer: '58' } }],
+      'Keep going',
+      language,
+      { keepHistory: true },
+    );
+    assert.ok(kept.includes('17 + 25 = ?') && kept.includes('再加 8'));
+    assert.ok(matchesPrompt(kept, kept));
     const richText = text.replace('- Alpha\n- Beta', 'Alpha Beta');
     assert.ok(matchesPrompt(richText, text));
     assert.ok(!matchesPrompt(richText.replace('再加 8', '再加 9'), text));

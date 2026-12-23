@@ -8,7 +8,9 @@ import {
   targets,
   pack,
   packContinue,
+  omittedHistoryChars,
   type Bookmark,
+  type ContinueOptions,
   type Pair,
   type Review,
   type Site,
@@ -197,7 +199,13 @@ export function widgets() {
     update();
     return () => selected;
   }
-  type Draft = { target: Site; preview: boolean; text: string };
+  type Draft = {
+    target: Site;
+    preview: boolean;
+    text: string;
+    summarize?: boolean;
+    keepHistory?: boolean;
+  };
   function review(
     anchor: HTMLButtonElement,
     site: Site,
@@ -471,7 +479,7 @@ export function widgets() {
   function continueChat(
     site: Site,
     turns: { index: number; pair: Pair }[],
-    submit: (focus: string, targetSite: Site, locale: Language) => Promise<void>,
+    submit: (focus: string, targetSite: Site, locale: Language, options: ContinueOptions) => Promise<void>,
     cached: number[],
     draft?: Draft,
   ) {
@@ -513,6 +521,31 @@ export function widgets() {
     input.ariaLabel = t('继续提问内容');
     input.placeholder = t('输入你要继续追问的问题…');
 
+    let wantSummarize = draft?.summarize ?? true;
+    const summarizeRow = el('label', '', 'check-option');
+    const summarizeBox = el('input');
+    summarizeBox.type = 'checkbox';
+    summarizeBox.checked = wantSummarize;
+    summarizeRow.append(
+      summarizeBox,
+      el('span', t('附带前情总结存档（先简述核心问题与进展，方便继续接力）')),
+    );
+
+    const omittedChars = omittedHistoryChars(turns);
+    let keepHistory = draft?.keepHistory ?? false;
+    const historyRow = el('label', '', 'check-option');
+    const historyBox = el('input');
+    historyBox.type = 'checkbox';
+    historyBox.checked = keepHistory;
+    if (omittedChars > 0) {
+      historyRow.append(
+        historyBox,
+        el('span', t('一并附带已省略的早期前情（约 {0} 字，适合上一跳未总结时使用）', omittedChars)),
+      );
+    } else {
+      historyRow.hidden = true;
+    }
+
     const preview = el('details'),
       body = el('pre');
     preview.append(el('summary', t('查看粘贴内容')), body);
@@ -521,16 +554,24 @@ export function widgets() {
       t('按原对话顺序拼装所选问答，在目标厂商的新会话粘贴并尝试发送一次，生成正式地址后自动收录。'),
     );
     const error = el('output');
+    const currentOptions = (): ContinueOptions => ({
+      summarize: activePreset !== '仅同步上下文待命' && wantSummarize,
+      keepHistory: omittedChars > 0 && keepHistory,
+    });
     const send = button(
       '',
       () => {
         send.disabled = true;
         input.disabled = true;
-        submit(input.value.trim(), target(), locale).then(
+        summarizeBox.disabled = true;
+        historyBox.disabled = true;
+        submit(input.value.trim(), target(), locale, currentOptions()).then(
           () => box.close(),
           (e) => {
             send.disabled = false;
             input.disabled = false;
+            historyBox.disabled = false;
+            update();
             error.textContent = errorText(e) + t('。请核对目标页，勿重复发送。');
           },
         );
@@ -544,6 +585,10 @@ export function widgets() {
     function update() {
       for (const [key, b] of controls)
         b.setAttribute('aria-pressed', String(activePreset === key));
+      const standby = activePreset === '仅同步上下文待命';
+      summarizeBox.disabled = input.disabled || standby;
+      summarizeBox.checked = !standby && wantSummarize;
+      summarizeRow.classList.toggle('disabled', standby);
       const trimmed = input.value.trim();
       send.disabled = !trimmed;
       error.textContent = '';
@@ -553,7 +598,7 @@ export function widgets() {
         return;
       }
       try {
-        body.textContent = packContinue(turns, input.value, locale);
+        body.textContent = packContinue(turns, input.value, locale, currentOptions());
         preview.querySelector('summary')!.textContent =
           t('查看粘贴内容 · {0} 字符', body.textContent.length);
       } catch (e) {
@@ -561,6 +606,16 @@ export function widgets() {
         body.textContent = errorText(e);
       }
     }
+    summarizeBox.onchange = () => {
+      if (input.disabled || activePreset === '仅同步上下文待命') return;
+      wantSummarize = summarizeBox.checked;
+      update();
+    };
+    historyBox.onchange = () => {
+      if (input.disabled) return;
+      keepHistory = historyBox.checked;
+      update();
+    };
     for (const [name, value] of Object.entries(presets) as [
       keyof typeof presets,
       string,
@@ -594,6 +649,8 @@ export function widgets() {
       el('h3', t('接下来想聊什么？')),
       options,
       input,
+      summarizeRow,
+      historyRow,
       preview,
       note,
       error,
@@ -603,7 +660,10 @@ export function widgets() {
       if (input.disabled) return;
       continueChat(site, turns, submit, cached, {
         text: activePreset ? continuePresets[language][activePreset] : input.value,
-        target: target(), preview: preview.open,
+        target: target(),
+        preview: preview.open,
+        summarize: wantSummarize,
+        keepHistory,
       });
     });
     input.focus();

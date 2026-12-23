@@ -25,9 +25,9 @@ const composer = `<div><div><textarea class="ds-scroll-area" placeholder="给 De
 <div role="button" class="ds-button ds-button--icon"></div><div role="button" class="ds-button ds-button--primary ds-button--circle ds-button--disabled"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8.3125 0.980206L10 12"/></svg></div></div>`;
 const landing = `${list('')}${composer}<script>
   const box = document.querySelector('textarea'), send = document.querySelector('.ds-button--circle');
-  window.writes = 0; window.sends = 0;
-  box.onpaste = () => window.writes++;
-  box.oninput = () => send.classList.toggle('ds-button--disabled', !box.value);
+  window.writes = 0; window.sends = 0; window.pastes = 0;
+  box.onpaste = (ev) => { window.pastes++; ev.preventDefault(); };
+  box.oninput = () => { window.writes++; send.classList.toggle('ds-button--disabled', !box.value); };
   send.onclick = () => {
     window.sends++;
     window.pasted = box.value;
@@ -115,7 +115,7 @@ export async function verifyDeepSeek({
   await deep.waitForTimeout(1800);
   assert.equal((await stored())[0].to, undefined);
   assert.equal(await deep.locator('.ds-virtual-list [data-relay-host]').count(), 0);
-  assert.deepEqual(await deep.evaluate(() => [window.writes, window.sends]), [1, 1]);
+  assert.deepEqual(await deep.evaluate(() => [window.pastes, window.writes, window.sends]), [0, 1, 1]);
   await deep
     .locator('[data-virtual-list-item-key="-3"]')
     .evaluate((n) => (n.dataset.virtualListItemKey = '2'));

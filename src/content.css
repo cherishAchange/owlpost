@@ -114,6 +114,25 @@ label {
   color: #526985;
   margin-top: 10px;
 }
+.check-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin-top: 8px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #355070;
+  cursor: pointer;
+}
+.check-option input[type='checkbox'] {
+  margin: 2px 0 0;
+  flex: none;
+  accent-color: #155dcc;
+}
+.check-option.disabled {
+  opacity: 0.55;
+  cursor: default;
+}
 .danger {
   background: #fdf0ed;
   color: #aa4029;

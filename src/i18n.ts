@@ -150,8 +150,9 @@ export const en = {
   '输入你要继续追问的问题…': 'Ask a follow-up question…',
   '按原对话顺序拼装所选问答，在目标厂商的新会话粘贴并尝试发送一次，生成正式地址后自动收录。': 'OwlPost will paste the selected turns in order into a new chat, try to send once and save the link when it’s available.',
   '自由追问': 'Ask freely',
-  '先梳理再回答': 'Recap first',
   '仅同步上下文待命': 'Read and wait',
+  '附带前情总结存档（先简述核心问题与进展，方便继续接力）': 'Include a context recap checkpoint (recap key points first for later handoffs)',
+  '一并附带已省略的早期前情（约 {0} 字，适合上一跳未总结时使用）': 'Also include omitted earlier context (~{0} {0|character|characters}, if the last hop didn’t recap)',
   '请先填写继续提问内容，或选择上方快捷模板': 'Enter a question or choose a template above.',
   '接下来想聊什么？': 'What would you like to ask next?',
 

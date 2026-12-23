@@ -13,7 +13,15 @@ export function targetHome(source: Site, target: Site) {
     throw Error('请确认目标厂商');
   return sites[target].home;
 }
-export { cleanQuestion, original, pack, packContinue } from './prompts.ts';
+export {
+  cleanQuestion,
+  continueTurnChars,
+  omittedHistoryChars,
+  original,
+  pack,
+  packContinue,
+  type ContinueOptions,
+} from './prompts.ts';
 export type Pair = { question: string; answer: string };
 export type Point = { url: string; id: string; hash: string; renderedHash?: string };
 export type SourceTurn = {

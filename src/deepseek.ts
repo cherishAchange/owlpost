@@ -28,9 +28,9 @@ export function deepRows(doc: Document): Row[] {
       row.querySelectorAll(deepCopy).length !== 1
     )
       continue;
-    // 新问的 key 是回答 ID 的相反数，刷新后变成回答 ID 减一。
+    // 刷新后的历史提问 key 为回答 ID 减一；本页新发追问在刷新前使用前端临时负 ID（不限于 -id）。
     const qid = prev.getAttribute('data-virtual-list-item-key');
-    if (qid !== '-' + id && qid !== String(Number(id) - 1)) continue;
+    if (!qid || (qid !== String(Number(id) - 1) && !/^-[1-9]\d*$/.test(qid))) continue;
     const qs = prev.querySelectorAll<HTMLElement>(prompt);
     const bodies = row.querySelectorAll<HTMLElement>(answer);
     const q = qs[0];

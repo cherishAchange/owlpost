@@ -196,32 +196,26 @@ export async function sendOnce(site: Site, prompt: string, pause = sleep) {
   const events = ['beforeinput', 'keydown', 'paste', 'drop', 'pointerdown'];
   for (const event of events) document.addEventListener(event, stop, true);
   try {
-    const dt = new DataTransfer();
-    dt.setData('text/plain', prompt);
-    const useDefault = editor.dispatchEvent(
-      new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true })
-    );
-    if (site === 'deepseek' && editor instanceof HTMLTextAreaElement) {
-      // 未受信任的 paste 不会触发 textarea 的浏览器默认输入。只在页面未接管时补一次输入。
-      await pause(100);
-      if (
-        useDefault &&
-        !editor.value &&
-        stable() &&
-        !interrupted &&
-        document.activeElement === editor
-      ) {
-        const set = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')?.set;
-        if (!set) throw Error('无法填写输入框，未发送');
-        set.call(editor, prompt);
-        editor.dispatchEvent(
-          new InputEvent('input', {
-            bubbles: true,
-            inputType: 'insertFromPaste',
-            data: prompt,
-          })
-        );
-      }
+    if (site === 'deepseek') {
+      // DeepSeek 的 paste 监听会把超长文本（默认 >2000 字符）拦截并上传为 .txt 附件。
+      // 原生 textarea 直接通过单次 input 事件填写并逐字核对，避免误转附件。
+      if (!(editor instanceof HTMLTextAreaElement)) throw Error('无法填写输入框，未发送');
+      const set = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')?.set;
+      if (!set) throw Error('无法填写输入框，未发送');
+      set.call(editor, prompt);
+      editor.dispatchEvent(
+        new InputEvent('input', {
+          bubbles: true,
+          inputType: 'insertFromPaste',
+          data: prompt,
+        })
+      );
+    } else {
+      const dt = new DataTransfer();
+      dt.setData('text/plain', prompt);
+      editor.dispatchEvent(
+        new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true })
+      );
     }
     await pause(1400);
     if (interrupted || !stable() || document.activeElement !== editor)

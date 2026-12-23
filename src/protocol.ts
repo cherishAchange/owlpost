@@ -35,6 +35,8 @@ export type Request =
       parent: string | null;
       targetSite: Site;
       language: Language;
+      summarize?: boolean;
+      keepHistory?: boolean;
     }
   | { type: 'repair'; key: string; target: string; promptHash: string }
   | { type: 'record'; row: Review }

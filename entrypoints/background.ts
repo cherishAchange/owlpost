@@ -308,7 +308,10 @@ async function handle(req: Request, sender: Sender) {
         const hit = sorted.find((t) => t.from.id === parent.to!.id);
         if (hit && !same(parent.to, hit.from)) throw Error('来源版本已变化');
       }
-      const prompt = packContinue(sorted, focus, req.language === 'en' ? 'en' : 'zh-CN');
+      const prompt = packContinue(sorted, focus, req.language === 'en' ? 'en' : 'zh-CN', {
+        summarize: !!req.summarize,
+        keepHistory: !!req.keepHistory,
+      });
       const anchor = sorted.at(-1)!.from;
       const fromTurns = sorted.map((t) => ({
         index: t.index,

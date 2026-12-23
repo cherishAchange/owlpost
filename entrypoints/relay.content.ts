@@ -4,6 +4,7 @@ import { browser } from 'wxt/browser';
 import { blank, canLeaveReader, current, ExistingChatDraft, sendOnce, matchesPrompt } from '../src/editor';
 import {
   cleanQuestion,
+  continueTurnChars,
   conversation,
   digest,
   historyKey,
@@ -175,7 +176,7 @@ export default defineContentScript({
           index: m.row.index ?? i + 1,
           selectedOrder: orderById.get(m.row.id),
           totalSelected: picked.size,
-          chars: p ? p.pair.question.length + p.pair.answer.length : undefined,
+          chars: p ? continueTurnChars(p.pair) : undefined,
           loading: loadingIds.has(m.row.id),
         });
       });
@@ -188,7 +189,7 @@ export default defineContentScript({
             index: r.index ?? i + 1,
             title: shortText(cleanQuestion(rendered(r).question), 30),
             selected: !!item,
-            chars: item ? item.pair.question.length + item.pair.answer.length : 0,
+            chars: item ? continueTurnChars(item.pair) : 0,
             cached: false,
           };
         });
@@ -199,7 +200,7 @@ export default defineContentScript({
             index: item.index,
             title: shortText(cleanQuestion(item.pair.question), 30),
             selected: true,
-            chars: item.pair.question.length + item.pair.answer.length,
+            chars: continueTurnChars(item.pair),
             cached: true,
           });
         }
@@ -424,7 +425,7 @@ export default defineContentScript({
       ui.continueChat(
         site,
         chosen.map((c) => ({ index: c.index, pair: c.item.pair })),
-        async (focus, targetSite, language) => {
+        async (focus, targetSite, language, options) => {
           if (busy) throw Error('请勿重复操作');
           verifyUnchanged(cached);
           busy = true;
@@ -462,6 +463,8 @@ export default defineContentScript({
               })),
               focus,
               parent: record?.key ?? null,
+              summarize: options.summarize,
+              keepHistory: options.keepHistory,
             });
             exitSelection();
             ui.notify('阿咕出发了！请到新标签页确认发送状态。', [], 5000);
