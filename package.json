@@ -12,7 +12,6 @@
     "compile": "tsc --noEmit",
     "postinstall": "wxt prepare",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
-    "test:validation": "node validation/verify.mjs && node validation/plan-c/verify.mjs && node validation/plan-c/probe-test.mjs && node validation/plan-c/history-test.mjs && node validation/plan-c/loop-test.mjs",
     "test:build": "npm run build && node --experimental-strip-types tests/build.mjs",
     "test:deepseek": "npm run build && node tests/browser.mjs --deepseek",
     "test:browser": "npm run build && node tests/browser.mjs && node tests/browser.mjs --chatgpt && node tests/browser.mjs --deepseek && node tests/browser.mjs --reload"

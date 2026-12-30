@@ -20,7 +20,7 @@ Download and extract the Chrome ZIP. Open `chrome://extensions/`, enable **Devel
 
 侧栏右上角的语言菜单提供「跟随浏览器」「简体中文」和「English」。默认跟随 Chrome，中文环境显示简体中文，其他环境显示英文。选择保存在本机，所有已加载本版扩展的模型页面会同步更新。Chrome 自带的工具栏标题和扩展管理页按浏览器语言显示。
 
-切换语言会更新猫头鹰的三项操作、侧栏、提示、预览和内置检视与追问模板。提问、回答、自定义输入、书签标题和备注保留原文。可用英文接续以前的中文检视，也可随时切回中文。详见[双语验收记录](docs/validation/languages.md)。
+切换语言会更新猫头鹰的三项操作、侧栏、提示、预览和内置检视与追问模板。提问、回答、自定义输入、书签标题和备注保留原文。可用英文接续以前的中文检视，也可随时切回中文。
 
 To switch languages, open the language menu at the top right of the side panel and choose **English**, **简体中文** or **Browser default**. Hover over Agu below an answer for **Review**, **Continue** and **Bookmark**. Changing languages updates the interface and built-in prompts. Your conversations, notes and custom instructions stay in their original language.
 
@@ -42,28 +42,18 @@ To switch languages, open the language menu at the top right of the side panel a
 ### 数据与限制
 
 - 需要 Chrome 的侧边栏、本地存储权限及 `www.doubao.com`、`gemini.google.com`、`chatgpt.com` 和 `chat.deepseek.com` 四个站点的页面访问权限。没有自建转发服务。确认发送后，目标厂商会收到预览中的文字。
-- 仅为发起并确认回显的检视与跨厂商接着聊保存问题/追问短标题、会话地址、消息与内容摘要、时间、类型和轮次关系；书签仅保存短标题、可选短备注（最多 80 字）与单轮定位摘要。标题与备注可能含敏感信息。本机不保存回答全文，不导入验证扩展的数据。
+- 仅为发起并确认回显的检视与跨厂商接着聊保存问题/追问短标题、会话地址、消息与内容摘要、时间、类型和轮次关系；书签仅保存短标题、可选短备注（最多 80 字）与单轮定位摘要。标题与备注可能含敏感信息。本机不保存回答全文。
 - 需要问题和整条回答都有可识别的原生复制按钮。图片、附件、动态组件、公式和复杂排版可能缺失。发送前检查预览，避免跨厂商传递敏感内容。
-- ChatGPT 和 DeepSeek 主要在中文网页的普通会话验收，英文站点的控件变体尚未全面实测，比较回复、生成中的临时回答不会作为正式答案收录。已有草稿、内容缺失、用户介入或按钮不唯一时停止。排版变化按段落内容核对，无法保证所有细节不变。发送后若未确认，请先检查目标页，不会自动重发。
+- ChatGPT 和 DeepSeek 的英文界面可能因控件差异影响操作。比较回复和生成中的临时回答不会作为正式答案收录。已有草稿、内容缺失、用户介入或按钮不唯一时停止。排版变化按段落内容核对，无法保证所有细节不变。发送后若未确认，请先检查目标页，不会自动重发。
 - 回跳依赖原账号、会话地址、消息标识和版本摘要。历史消息未加载、回答重新生成、页面改版或多账号地址变化都可能影响定位。未匹配时停在会话页，保留原索引。旧版正文摘要与原生复制结果可能不同，旧记录可能无法高亮或接续。
 
-### 开发与验证
+### 从源码构建
 
 使用 Node.js 24，执行 `npm ci` 和 `npm run build`，然后在 Chrome 加载 `.output/chrome-mv3`。已安装该目录的用户可在扩展管理页找到「阿咕邮局 · OwlPost」并点击「重新加载」，再刷新模型页面。
 
-| 命令 | 用途 |
-| --- | --- |
-| `npm run dev` | WXT 开发模式 |
-| `npm run compile`、`npm test` | 类型检查与业务回归 |
-| `npm run test:build` | 构建并检查清单、后台消息和存储 |
-| `npm run test:browser` | 独立 Chromium 加载扩展，使用本地模拟页面回归四站接力。需要 OpenSSL，首次运行前用 `npx playwright-core install chromium` 安装浏览器 |
-| `npm run test:chatgpt`、`npm run test:deepseek` | 单独运行两组新增的隔离浏览器用例 |
-| `npm run test:validation` | 回放独立验证工具的历史用例 |
-| `npm run zip` | 生成可分发的本地压缩包 |
+运行 `npm run dev` 启动开发模式，运行 `npm run zip` 生成扩展压缩包。
 
-正式入口在 [entrypoints](entrypoints/)，问答读取、发送、界面和记录逻辑在 [src](src/)，回归用例在 [tests](tests/)。[validation](validation/) 保留可复用的验证工具，不随扩展发布。
-
-[版本进展与文档目录](docs/README.md#版本进展) · [本版验证与真站验收](docs/validation/four-sites.md) · [交互原型](docs/design/preview.html)
+[版本进展与产品设计](docs/README.md) · [交互原型](docs/design/preview.html)
 
 ## 许可 / License
 
