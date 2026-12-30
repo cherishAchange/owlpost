@@ -4,7 +4,7 @@
 
 **Meet Agu, the owl behind OwlPost.** Bring selected turns to another AI for a second opinion or to keep chatting. Use the side panel to follow the conversation back to the original answer.
 
-[下载 Chrome 扩展 v0.5.0](https://github.com/cherishAchange/owlpost/releases/download/v0.5.0/owlpost-0.5.0-chrome.zip) · [下载演示视频 / Demo (1080p · 2:23)](https://github.com/cherishAchange/owlpost/releases/download/v0.5.0/OwlPost-promo-with-music-compressed.mp4) · [隐私政策 / Privacy](PRIVACY.md)
+[下载 Chrome 扩展 v0.5.0](https://github.com/cherishAchange/owlpost/releases/download/v0.5.0/owlpost-0.5.0-chrome.zip) · [下载中英双语字幕演示视频 / Demo with Chinese and English subtitles (1080p · 2:28)](https://github.com/cherishAchange/owlpost/releases/download/v0.5.0/OwlPost-promo-with-music-compressed.mp4) · [隐私政策 / Privacy](PRIVACY.md)
 
 ## 快速安装 / Quick start
 
