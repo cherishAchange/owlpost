@@ -4,15 +4,17 @@
 
 **Meet Agu, the owl behind OwlPost.** Bring selected turns to another AI for a second opinion or to keep chatting. Use the side panel to follow the conversation back to the original answer.
 
-## 0.5.0 概览与本地构建
+[下载 Chrome 扩展 v0.5.0](https://github.com/cherishAchange/owlpost/releases/download/v0.5.0/owlpost-0.5.0-chrome.zip) · [下载演示视频 / Demo (1080p · 2:23)](https://github.com/cherishAchange/owlpost/releases/download/v0.5.0/OwlPost-promo-with-music-compressed.mp4) · [隐私政策 / Privacy](PRIVACY.md)
 
-支持豆包、Gemini、ChatGPT 和 DeepSeek。新增两站的扩展真站验收进度见[四站验证记录](docs/validation/four-sites.md)。使用浏览器里已经登录的账号和网页当前选中的模型。扩展只标记厂商，不推断具体型号或剩余额度。
+## 快速安装 / Quick start
 
-### 本地安装
+1. 下载上方的 `owlpost-0.5.0-chrome.zip`，解压到准备长期保留的文件夹。
+2. 在 Chrome 打开 `chrome://extensions/`，开启「开发者模式」，点击「加载已解压的扩展程序」，选择直接包含 `manifest.json` 的文件夹。
+3. 刷新已经打开的 AI 网页。在回答下方找到猫头鹰，试试「再看一眼」。点击工具栏的 OwlPost 图标可打开侧边栏。
 
-1. 用 Node.js 24 在仓库根目录执行 `npm ci` 和 `npm run build`。已有构建产物可以跳过。
-2. 在 Chrome 扩展管理页（`chrome://extensions/`）停用旧的独立验证扩展，打开开发者模式，选择「加载已解压的扩展程序」，指定 `.output/chrome-mv3`。如果已经从这个目录安装过，点击重新加载。中文环境下扩展名为「阿咕邮局 · OwlPost」，英文环境下为「OwlPost」。请与「Relay · 原生复制对照」区分。
-3. 升级后确认扩展已启用并允许访问新增站点，刷新已有的模型标签页。点浏览器工具栏中的扩展图标打开侧边栏。
+Download and extract the Chrome ZIP. Open `chrome://extensions/`, enable **Developer mode**, choose **Load unpacked** and select the folder containing `manifest.json`. Reload your AI tabs and hover over the owl below an answer.
+
+扩展使用你在各网站已登录的账号和当前模型。确认后，预览文字会交给你选择的网站。发送前请检查是否包含敏感信息。
 
 ### 切换语言 / Language
 
@@ -65,6 +67,8 @@ ChatGPT 有时会在首页恢复上一次的草稿。发现旧稿时，扩展会
 
 ### 开发与验证
 
+使用 Node.js 24，执行 `npm ci` 和 `npm run build`，然后在 Chrome 加载 `.output/chrome-mv3`。已安装该目录的用户可在扩展管理页找到「阿咕邮局 · OwlPost」并点击「重新加载」，再刷新模型页面。
+
 | 命令 | 用途 |
 | --- | --- |
 | `npm run dev` | WXT 开发模式 |
@@ -78,3 +82,9 @@ ChatGPT 有时会在首页恢复上一次的草稿。发现旧稿时，扩展会
 正式入口在 [entrypoints](entrypoints/)，问答读取、发送、界面和记录逻辑在 [src](src/)，回归用例在 [tests](tests/)。[validation](validation/) 保留可复用的验证工具，不随扩展发布。
 
 [版本进展与文档目录](docs/README.md#版本进展) · [本版验证与真站验收](docs/validation/four-sites.md) · [交互原型](docs/design/preview.html)
+
+## 许可 / License
+
+代码与技术文档采用 [MIT 许可证](LICENSE)。宣传视频、配乐和品牌素材保留权利，详见[素材与品牌说明](NOTICE.md)。
+
+Code and technical documentation are MIT licensed. The promotional video, music and brand assets are excluded. See [NOTICE](NOTICE.md).
